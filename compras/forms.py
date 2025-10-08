@@ -16,5 +16,6 @@ class InsumoForm(forms.ModelForm):
         model = Insumo
         fields = ["nome"]
         widgets = {
-            "nome": forms.TextInput(attrs={"class": "form-control", "maxlength": 100})
+            "nome": forms.TextInput(attrs={"class": "form-control", "maxlength": 100}),            
+            "ultimo_custo": forms.HiddenInput(attrs={"class": "form-control"})            
         }

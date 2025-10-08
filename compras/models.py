@@ -3,25 +3,22 @@ from django.db import models
 from django.conf import settings
 from django.core.validators import MinValueValidator
 
-class Fornecedor(models.Model):    
+class Fornecedor(models.Model):
     nome = models.CharField(max_length=100)
 
 
-class Insumo(models.Model):
-    tenant = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+class Insumo(models.Model):    
     nome = models.CharField(max_length=100)
-    ultimo_custo = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('0.00'))])
+    ultimo_custo = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('0.00'))], null=True, blank=True)
 
 
-class Compra(models.Model):
-    tenant = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+class Compra(models.Model):    
     data_hora = models.DateTimeField()
     total = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('0.00'))])
     id_fornecedor = models.ForeignKey(Fornecedor, on_delete=models.RESTRICT)
 
 
-class CompraItem(models.Model):
-    tenant = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+class CompraItem(models.Model):    
     quantidade = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('0.00'))])
     unidade_medida_sistema_metrico = models.PositiveSmallIntegerField()
     total = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('0.00'))])
@@ -30,7 +27,6 @@ class CompraItem(models.Model):
 
 
 class FichaKardex(models.Model):    
-    tenant = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     id_insumo = models.ForeignKey(Insumo, on_delete=models.RESTRICT)
     data = models.DateTimeField()
     tipo_movimento = models.PositiveSmallIntegerField()

@@ -29,7 +29,7 @@ def fornecedor_cadastrar(request):
     if not form.is_valid():
         if _is_ajax(request):
             return JsonResponse({'ok': False, 'errors': form.errors}, status=400)
-        return render(request, 'fornecedor.html', status=400) 
+        return render(request, 'fornecedor.html', status=400)    
     fornecedor = form.save()
     if _is_ajax(request):
         return JsonResponse({'ok': True, 'id': fornecedor.pk, 'nome': fornecedor.nome})    
@@ -77,7 +77,7 @@ def insumo_cadastrar(request):
     if not form.is_valid():
         if _is_ajax(request):
             return JsonResponse({'ok': False, 'errors': form.errors}, status=400)        
-        return render(request, 'insumo.html', status=400) 
+        return render(request, 'insumo.html', status=400)    
     insumo = form.save()
     if _is_ajax(request):
         return JsonResponse({'ok': True, 'id': insumo.pk, 'nome': insumo.nome})
